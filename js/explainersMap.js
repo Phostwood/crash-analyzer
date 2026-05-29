@@ -11,6 +11,7 @@ if (typeof Utils === 'undefined') {
         ['achievements.dll', '(Achievements Mods Enabler <b>SKSE</b> plugin)'],
         ['addresslibrarysse.dll', '(Address Library for <b>SKSE</b> Plugins)'],
         ['amdxc64.dll', '(AMD <b>graphics</b> component)'],
+        ['amdxx64.dll', '(AMD <b>graphics</b> component)'],
         ['animationdatasystem.dll', '(<b>Animation</b> Data System SKSE plugin)'],
         ['animationmotion.dll', '(<b>Animation</b> Motion Revolution SKSE plugin)'],
         ['antimalware_provider64.dll', '(<b>antimalware</b> provider)'],

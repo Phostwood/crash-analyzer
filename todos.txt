@@ -1,17 +1,28 @@
-📢 Version 1.31.6 is now live:
+📢 Version 1.31.7 is now live:
 https://phostwood.github.io/crash-analyzer/skyrim.html
 
-- PROMOTED: ❓ XAudio Issue Detected:
+- PROMOTED: ❗ Probable Hair Mod Issue Detected: 
 	- moved from Advanced to Diagnostic section
 	- TY RomatebitegeL!
-- CLARIFIED: ❓ Possible geometry culling / occlusion-related issue:
-	- Added lighting (both interior and exterior) as mods categories to check
-	- Removed mod categories that no longer seemed likely
-	- TY Leet and Fawx!
+	
+- New test: 🎯 AMD Graphics Driver Issue Detected:  (based on similar NVIDIA Driver test)
+	- TY SieurPersil!
+
+- Removed broken "new" image (no longer new stuff anyway)
+
 
 
 
 ~ ~ Next version ~ ~
+
+
+- additional indicators for SSE Fixes issue: https://www.reddit.com/r/Phostwood/comments/1sse730/bloodspraylargemist01_crash_not_detected/
+
+- ❓ DynDOLOD.esm Detected: 
+	- needs to be stronger: "Note that while DynDOLOD and Occlusion plugins may appear frequently in crash logs, they may not be the root cause. Careful analysis of crash logs is often necessary."
+
+
+- TODO: change most/all "Auto-install" to "premade"
 
 Add to "Log files now showing up?" section:
  Also, Tullius CTD Logger — a newer, not-as-widely-tested backup diagnostic tool that captures crash/freeze/infinite-loading-screen events and generates a readable summary report, including in cases where no crash log is produced or the log is cut short (or is otherwise unhelpful).

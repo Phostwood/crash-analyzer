@@ -1057,6 +1057,77 @@ function analyzeNVIDIADriverIssue(sections, diagnosisOrInsight='diagnosis') {
 }
 
 
+
+//🎯 AMD Graphics Driver Issue Detected:
+function analyzeAMDDriverIssue(sections, diagnosisOrInsight='diagnosis') {
+    let insights = '';
+    
+    // Check if any AMD DLL appears in first line
+    const amdFileInFirstLine = crashIndicators.amdDriverIssues.codes.some(
+        ({ code }) => sections.firstLine.toLowerCase().includes(code.toLowerCase())
+    );
+    
+    // Get matching AMD indicators
+    const matchingAMDCodes = crashIndicators.amdDriverIssues.codes.filter(
+        ({ code }) => sections.topHalf.toLowerCase().includes(code.toLowerCase())
+    );
+
+    if (amdFileInFirstLine && diagnosisOrInsight !== 'diagnosis') {
+        return '';
+    }
+
+    if (matchingAMDCodes.length >= 1 && (amdFileInFirstLine || diagnosisOrInsight !== 'diagnosis')) {
+        let detectionMessage = '';
+        let detectedIndicators = '';
+        const emoji = amdFileInFirstLine ? '🎯' : '❗ Potential';
+        
+        if (amdFileInFirstLine) {
+            // Find which DLL file was detected in the first line
+            const detectedDll = crashIndicators.amdDriverIssues.codes.find(
+                ({ code }) => sections.firstLine.toLowerCase().includes(code.toLowerCase())
+            );
+            
+            // Remove duplicates: exclude the first-line DLL from the later list
+            const filteredMatches = matchingAMDCodes.filter(
+                ({ code }) => code.toLowerCase() !== detectedDll.code.toLowerCase()
+            );
+            
+            detectionMessage = 'The appearance of AMD driver files in the first line of your crash log is often associated with AMD graphics driver issues.';
+            detectedIndicators = `<li><code>${detectedDll.code}</code> - ${detectedDll.description} detected in first line</li>`;
+            filteredMatches.forEach(({ code, description }) => {
+                detectedIndicators += `<li><code>${code}</code> - ${description}</li>`;
+            });
+        } else {
+            detectionMessage = 'AMD driver files were found in your crash log, which may indicate graphics driver issues.';
+            matchingAMDCodes.forEach(({ code, description }) => {
+                detectedIndicators += `<li><code>${code}</code> - ${description}</li>`;
+            });
+        }
+        
+        insights += `
+        <li>${emoji} <b>AMD Graphics Driver Issue Detected:</b> ${detectionMessage}
+            <ol>
+                <li><b>Update your AMD drivers</b> to the latest version. You can download the latest drivers from the <a href="https://www.amd.com/en/support/download/drivers.html">AMD website</a>.</li>
+                <li>Check for any GPU overclocking settings that may be causing instability and reset them to stock speeds. This includes any performance tuning profiles set in AMD Adrenalin.</li>
+                <li>Check if any graphics mods like ENB or Upscaler or Reshade, etc. are hooking into the graphics driver by overriding the detected file(s) (see "Detected indicators" below). If so, experiment with disabling, reinstalling, reconfiguring and/or checking for related conflicts.</li>
+                <li>If the above does not resolve the issue, try performing a clean installation of the drivers using a tool like Display Driver Uninstaller (DDU) to remove all traces of the previous drivers before installing the new ones.</li>
+                <li>Detected indicators: <a href="#" class="toggleButton">⤵️ show more</a>
+                    <ul class="extraInfo" style="display:none">
+                        ${detectedIndicators}
+                    </ul>
+                </li>
+            </ol>
+        </li>`;
+    }
+    
+    return insights;
+}
+
+
+
+
+
+
 //❗ DynDOLOD v3.0.34 Crash Issue Detected:
 function analyzeDynDOLODv3034Issue(sections) {
     let insights = '';

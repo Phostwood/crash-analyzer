@@ -40,6 +40,24 @@ const crashIndicators = {
         ]
     },
 
+
+    amdDriverIssues: {
+        hexCodes: [
+            // Space for future hex codes
+        ],
+        codes: [
+            { code: 'amdxx64.dll', description: "AMD Radeon DirectX 10/11 driver" },
+            { code: 'amdxc64.dll', description: "AMD shader compiler component" },
+            { code: 'atikmpag.sys', description: "AMD kernel mode driver (safe mode)" },
+            { code: 'atikmdag.sys', description: "AMD kernel mode driver" },
+            { code: 'atidxx64.dll', description: "AMD DirectX shader compiler (64-bit)" },
+            { code: 'amd_ags_x64.dll', description: "AMD GPU Services library (64-bit)" },
+            { code: 'atig6pxx.dll', description: "AMD OpenGL driver (64-bit)" }
+        ]
+    },
+
+
+
     sseEngineFixesFiles: {
         hexCodes: [
             // Space for future hex codes

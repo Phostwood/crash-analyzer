@@ -171,6 +171,15 @@ async function analyzeLog() {
         diagnosesCount++;
     }
 
+
+    // 🎯 AMD Graphics Driver Issue Detected:
+    const firstLineAMDDriverIssue = analyzeAMDDriverIssue(sections, 'diagnosis');
+    if(firstLineAMDDriverIssue) {
+        diagnoses += firstLineAMDDriverIssue;
+        diagnosesCount++;
+    }
+    
+    
     
     //🎯Quest Journal UI Crash Detected
     const questJournalDiagnosis = analyzeQuestJournalCrash(sections);
@@ -538,6 +547,15 @@ async function analyzeLog() {
         diagnosesCount++;
     }
 
+
+    //❗ Probable Hair Mod Issue Detected: 
+    const hairResult = checkHairModCompatibility(sections, logFile);
+    if(hairResult) {
+        diagnoses += hairResult.insights;
+        diagnosesCount++;
+    }
+
+
     //❗ Redundant BEES Installation Detected:
     const redundantBEES = checkForRedundantBEES(sections);
     if(redundantBEES) {
@@ -895,6 +913,14 @@ async function analyzeLog() {
     }
 
 
+    // ❗ AMD Graphics Driver Issue Detected:
+    const nonFirstLineAMDDriverIssue = analyzeAMDDriverIssue(sections, 'insight');
+    if(nonFirstLineAMDDriverIssue) {
+        insights += nonFirstLineAMDDriverIssue;
+        insightsCount++;
+    }
+
+
     //Memory issue (Missing Masters)
     // Check thought up by AI (MS Bing Copilot):
     if (sections.topHalf.includes('0xC0000005')) {
@@ -963,11 +989,6 @@ async function analyzeLog() {
         // }
         insightsCount++;
     }
-
-    //Hair Mod Issue
-    const hairResult = checkHairModCompatibility(sections, logFile);
-    insights += hairResult.insights;
-    insightsCount += hairResult.insightsCount;
 
     //NavMesh Pathing issues:
     const pathingInsights = analyzePathingIssues(sections);
