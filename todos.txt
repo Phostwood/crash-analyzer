@@ -1,10 +1,10 @@
-📢 Version 1.31.7 is now live:
+📢 Version 1.31.7.2 is now live:
 https://phostwood.github.io/crash-analyzer/skyrim.html
 
 - PROMOTED: ❗ Probable Hair Mod Issue Detected: 
 	- moved from Advanced to Diagnostic section
 	- TY RomatebitegeL!
-	
+
 - New test: 🎯 AMD Graphics Driver Issue Detected:  (based on similar NVIDIA Driver test)
 	- TY SieurPersil!
 
